@@ -57,7 +57,7 @@ could (visible, on top, enabled; typed and read back). Anything that saves runs 
 - **Check the kit first**, at the start of the conversation and whenever a call says `jirav` isn't defined or a
   documented `jirav` name isn't there ("not a function", "Cannot read properties of undefined"). One browser call:
   ```js
-  (async () => /^(signin|login)\.jirav\.com$/.test(location.hostname) ? 'SIGN IN' : location.hostname !== 'app.jirav.com' ? 'OPEN JIRAV' : typeof jirav === 'undefined' ? (location.pathname.startsWith('/-/') ? 'OPEN THE COMPANY' : 'NO KIT') : jirav.api === 1 ? (((await fetch('/-/agent-kit/jirav.js', {cache: 'no-cache'}).then(r => r.text(), () => '')).match(/\.\/(\w+)\//) || [, jirav.build])[1] !== jirav.build ? 'NEW KIT' : await jirav.status()) : jirav.api > 1 ? 'SKILLS OLDER THAN KIT' : 'KIT OLDER THAN SKILLS')()
+  (async () => /^(signin|login)\.jirav\.com$/.test(location.hostname) ? 'SIGN IN' : location.hostname !== 'app.jirav.com' ? 'OPEN JIRAV' : typeof jirav === 'undefined' ? (location.pathname.startsWith('/-/') ? 'OPEN THE COMPANY' : 'NO KIT') : jirav.api === 1 ? (((await fetch('/-/agent-kit/jirav.js', {cache: 'no-cache'}).then(r => r.text(), () => '')).match(/\.\/(\w+)\//) || [, jirav.build])[1] !== jirav.build ? 'NEW KIT' : await jirav.status('claude')) : jirav.api > 1 ? 'SKILLS OLDER THAN KIT' : 'KIT OLDER THAN SKILLS')()
   ```
   - **The kit's status line** (`jirav … (build …) loaded`): carry on; say nothing about it.
   - **NEW KIT**: Jirav has updated its kit since this page loaded. Reload the page (`location.reload()`), wait a few

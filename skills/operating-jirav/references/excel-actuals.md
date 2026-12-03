@@ -51,7 +51,10 @@ Tabs (data from row 5): **COA** (Account ID, Parent ID, Account Name, Class, Cat
 Sheet** (Account ID, Calendar Month, Balance: month-end balance). **Retained Earnings is prior years' profit
 only**: Jirav uses the file's balance as is and adds this year's profit itself (System Net Income, from the
 fiscal year start), so at each fiscal year start the file's Retained Earnings goes up by last year's profit.
-No current-year earnings account. Months are dates; each account × (department ×) month once. Company Setup (incl.
+No current-year earnings account. Months are dates, stored as Excel dates: Jirav rejects a file whose dates are
+`t="d"` text-date cells (some spreadsheet libraries write them), so `accountingCheck` lists them (`typedDates`),
+`upload` refuses, and `im.fixDates(i)` writes them as Excel dates in a new file (upload that one). Each account ×
+(department ×) month once. Company Setup (incl.
 Close Month) and Departments are optional, but a tab left in the file with no rows fails the import: fill
 it or `im.dropSheets(i, [names])`. The kit can't add a tab: if the file has no Company Setup tab, the
 import leaves the close month on the current month (seen; whether a later import also overrides a
